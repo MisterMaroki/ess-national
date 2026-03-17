@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Systems & Monitoring | ESS National</title>
+    <meta name="description" content="Smart security systems and monitoring from ESS National. CCTV towers, scaffold alarms, home security systems with 24/7 monitoring and instant alerts.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy: #0C1B2F;
+            --navy-light: #142640;
+            --blue: #6782AD;
+            --blue-bright: #4F8FFF;
+            --accent: #007BFF;
+            --deep-purple: #1C165C;
+            --text-primary: #0C1B2F;
+            --text-secondary: #57667E;
+            --text-light: #8B95A5;
+            --white: #FFFFFF;
+            --off-white: #F7F9FC;
+            --border: #E2E8F0;
+            --gradient-hero: linear-gradient(135deg, #0C1B2F 0%, #1a2d4a 50%, #0C1B2F 100%);
+            --gradient-accent: linear-gradient(135deg, #4F8FFF 0%, #6782AD 100%);
+            --gradient-dark: linear-gradient(135deg, #0C1B2F 0%, #1C165C 100%);
+            --shadow-sm: 0 1px 3px rgba(12, 27, 47, 0.08);
+            --shadow-md: 0 4px 20px rgba(12, 27, 47, 0.1);
+            --shadow-lg: 0 10px 40px rgba(12, 27, 47, 0.15);
+            --shadow-xl: 0 20px 60px rgba(12, 27, 47, 0.2);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text-primary); line-height: 1.6; background: var(--white); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', 'Inter', sans-serif; line-height: 1.15; font-weight: 700; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        img { max-width: 100%; height: auto; display: block; }
+        ul { list-style: none; }
+        button { cursor: pointer; border: none; font-family: inherit; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        .top-bar { background: var(--navy); color: rgba(255,255,255,0.7); font-size: 13px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .top-bar .container { display: flex; justify-content: space-between; align-items: center; }
+        .top-bar-left { display: flex; gap: 20px; align-items: center; }
+        .top-bar a { color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 6px; }
+        .top-bar a:hover { color: var(--blue-bright); }
+        .top-bar-socials { display: flex; gap: 12px; }
+        .top-bar-socials a { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 12px; }
+        .top-bar-socials a:hover { background: var(--accent); color: white; }
+
+        .header { background: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 1px 0 var(--border); transition: var(--transition); }
+        .header.scrolled { box-shadow: var(--shadow-md); }
+        .header .container { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .logo img { height: 52px; width: auto; }
+        .nav { display: flex; align-items: center; gap: 8px; }
+        .nav-link { padding: 10px 18px; font-size: 14px; font-weight: 500; color: var(--text-primary); border-radius: var(--radius-sm); position: relative; }
+        .nav-link:hover { color: var(--accent); background: rgba(0, 123, 255, 0.04); }
+        .nav-dropdown { position: relative; }
+        .nav-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; min-width: 260px; background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); padding: 8px; opacity: 0; visibility: hidden; transform: translateY(8px); transition: var(--transition); border: 1px solid var(--border); }
+        .dropdown-menu a { display: block; padding: 12px 16px; font-size: 14px; color: var(--text-secondary); border-radius: var(--radius-sm); }
+        .dropdown-menu a:hover { background: var(--off-white); color: var(--accent); }
+        .nav-cta { background: var(--gradient-accent); color: white !important; padding: 12px 28px !important; border-radius: 50px !important; font-weight: 600 !important; font-size: 14px; box-shadow: 0 4px 15px rgba(79, 143, 255, 0.3); }
+        .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 25px rgba(79, 143, 255, 0.4); background: linear-gradient(135deg, #3d7eee 0%, #5670a0 100%) !important; }
+        .mobile-toggle { display: none; flex-direction: column; gap: 5px; background: none; padding: 8px; }
+        .mobile-toggle span { width: 24px; height: 2px; background: var(--navy); border-radius: 2px; transition: var(--transition); }
+
+        .page-hero { background: var(--gradient-hero); position: relative; overflow: hidden; padding: 100px 0 80px; }
+        .page-hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 800px; height: 800px; background: radial-gradient(circle, rgba(79, 143, 255, 0.08) 0%, transparent 70%); border-radius: 50%; }
+        .page-hero::after { content: ''; position: absolute; bottom: -30%; left: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(103, 130, 173, 0.06) 0%, transparent 70%); border-radius: 50%; }
+        .page-hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 2; }
+        .page-hero-content { color: var(--white); }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(79, 143, 255, 0.12); border: 1px solid rgba(79, 143, 255, 0.2); padding: 8px 18px; border-radius: 50px; font-size: 13px; font-weight: 600; color: var(--blue-bright); margin-bottom: 28px; letter-spacing: 0.5px; text-transform: uppercase; }
+        .hero-badge::before { content: ''; width: 8px; height: 8px; background: var(--blue-bright); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        .page-hero h1 { font-size: clamp(2.2rem, 4vw, 3.25rem); color: var(--white); margin-bottom: 24px; letter-spacing: -0.02em; }
+        .page-hero h1 span { background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .page-hero-text { font-size: 17px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 36px; max-width: 520px; }
+        .page-hero-img { border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); width: 100%; height: 400px; object-fit: cover; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 36px; border-radius: 50px; font-size: 15px; font-weight: 600; transition: var(--transition); letter-spacing: 0.01em; }
+        .btn-primary { background: var(--gradient-accent); color: var(--white); box-shadow: 0 4px 20px rgba(79, 143, 255, 0.35); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(79, 143, 255, 0.45); }
+        .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.25); }
+        .btn-outline:hover { border-color: var(--blue-bright); background: rgba(79, 143, 255, 0.08); color: var(--blue-bright); }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+
+        .section { padding: 100px 0; }
+        .section-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; }
+        .section-label::before { content: ''; width: 30px; height: 2px; background: var(--accent); border-radius: 2px; }
+        .section-title { font-size: clamp(2rem, 3.5vw, 2.75rem); color: var(--text-primary); margin-bottom: 16px; letter-spacing: -0.02em; }
+        .section-subtitle { font-size: 17px; color: var(--text-secondary); max-width: 600px; line-height: 1.7; }
+        .section-header { text-align: center; margin-bottom: 64px; }
+        .section-header .section-subtitle { margin: 0 auto; }
+
+        .services-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .service-detail-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            transition: var(--transition);
+        }
+
+        .service-detail-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+            border-color: transparent;
+        }
+
+        .service-detail-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(79, 143, 255, 0.08);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .service-detail-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--accent);
+        }
+
+        .service-detail-card h3 {
+            font-size: 22px;
+            margin-bottom: 14px;
+            color: var(--text-primary);
+        }
+
+        .service-detail-card p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .feature-list {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .feature-list li svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .accreditations { background: var(--off-white); }
+        .accreditations-logos { display: flex; justify-content: center; align-items: center; gap: 48px; flex-wrap: wrap; }
+        .accreditations-logos img { height: 64px; width: auto; filter: grayscale(30%); opacity: 0.8; transition: var(--transition); }
+        .accreditations-logos img:hover { filter: grayscale(0%); opacity: 1; transform: scale(1.05); }
+
+        .cta-section { background: var(--gradient-dark); padding: 80px 0; text-align: center; position: relative; overflow: hidden; }
+        .cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(79, 143, 255, 0.1) 0%, transparent 70%); border-radius: 50%; }
+        .cta-section h2 { font-size: clamp(2rem, 3.5vw, 2.5rem); color: var(--white); margin-bottom: 16px; position: relative; }
+        .cta-section p { font-size: 17px; color: rgba(255,255,255,0.6); margin-bottom: 36px; position: relative; }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+        .footer { background: var(--navy); padding: 80px 0 0; color: rgba(255,255,255,0.7); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .footer h4 { color: var(--white); font-size: 16px; margin-bottom: 20px; }
+        .footer-about p { font-size: 14px; line-height: 1.7; margin-bottom: 24px; }
+        .footer-about .logo img { height: 44px; margin-bottom: 20px; }
+        .footer-links a { display: block; font-size: 14px; padding: 6px 0; color: rgba(255,255,255,0.6); }
+        .footer-links a:hover { color: var(--blue-bright); }
+        .footer-contact-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; font-size: 14px; }
+        .footer-contact-item svg { width: 18px; height: 18px; stroke: var(--blue-bright); flex-shrink: 0; margin-top: 2px; }
+        .footer-newsletter input { width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-sm); color: var(--white); font-family: inherit; font-size: 14px; margin-bottom: 12px; }
+        .footer-newsletter input::placeholder { color: rgba(255,255,255,0.35); }
+        .footer-newsletter button { width: 100%; padding: 14px; background: var(--gradient-accent); color: var(--white); border: none; border-radius: var(--radius-sm); font-weight: 600; font-size: 14px; cursor: pointer; transition: var(--transition); }
+        .footer-newsletter button:hover { opacity: 0.9; }
+        .footer-bottom { padding: 24px 0; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: rgba(255,255,255,0.4); }
+        .footer-socials { display: flex; gap: 12px; }
+        .footer-socials a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); transition: var(--transition); }
+        .footer-socials a:hover { background: var(--accent); color: white; }
+
+        @media (max-width: 1024px) {
+            .page-hero .container { grid-template-columns: 1fr; gap: 40px; }
+            .services-detail-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar { display: none; }
+            .mobile-toggle { display: flex; }
+            .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 24px; box-shadow: var(--shadow-lg); border-top: 1px solid var(--border); }
+            .nav.active { display: flex; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: none; padding-left: 16px; }
+            .services-detail-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .section { padding: 64px 0; }
+            .hero-buttons { flex-direction: column; }
+            .btn { justify-content: center; }
+        }
+
+        /* ============================================
+           CONTACT FORM OVERLAY
+           ============================================ */
+        .cf-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: var(--white);
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .cf-overlay.active { display: flex; }
+        .cf-close {
+            position: fixed;
+            top: 1.5rem;
+            right: 2rem;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            cursor: pointer;
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: none;
+            border: none;
+            font-family: inherit;
+            transition: color 0.3s;
+        }
+        .cf-close:hover { color: var(--text-primary); }
+        .cf-body {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            min-height: 100vh;
+        }
+        .cf-step {
+            display: none;
+            max-width: 600px;
+            width: 100%;
+            animation: cfFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .cf-step.active { display: block; }
+        @keyframes cfFadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .cf-step-tag {
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .cf-step h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        .cf-step > p {
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+        .cf-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .cf-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.1rem 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.25s;
+            background: var(--white);
+        }
+        .cf-option:hover, .cf-option.selected {
+            border-color: var(--accent);
+            background: rgba(0, 123, 255, 0.04);
+        }
+        .cf-option-key {
+            font-size: 0.65rem;
+            font-weight: 600;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+        .cf-option.selected .cf-option-key {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--white);
+        }
+        .cf-option-text {
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+        .cf-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+        .cf-field label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        .cf-field input, .cf-field textarea {
+            width: 100%;
+            padding: 0.75rem 0;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--text-primary);
+            background: transparent;
+            border: none;
+            border-bottom: 1.5px solid var(--border);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .cf-field input:focus, .cf-field textarea:focus {
+            border-color: var(--accent);
+        }
+        .cf-field textarea { resize: none; height: 80px; }
+        .cf-submit-btn {
+            margin-top: 2rem;
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        .cf-submit-btn.enabled { opacity: 1; pointer-events: auto; }
+        .cf-submit-btn.enabled:hover { background: var(--blue-bright); }
+        .cf-dots {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10002;
+        }
+        .cf-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+            transition: all 0.3s;
+        }
+        .cf-dot.active { background: var(--accent); transform: scale(1.3); }
+        .cf-dot.done { background: var(--blue); }
+        .cf-confirm { text-align: center; }
+        .cf-checkmark {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 2rem;
+        }
+        .cf-checkmark circle {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 2;
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            animation: cfCircle 0.6s ease 0.2s forwards;
+        }
+        .cf-checkmark path {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 30;
+            stroke-dashoffset: 30;
+            animation: cfCheck 0.4s ease 0.7s forwards;
+        }
+        @keyframes cfCircle { to { stroke-dashoffset: 0; } }
+        @keyframes cfCheck { to { stroke-dashoffset: 0; } }
+        .cf-confirm h2 { margin-bottom: 0.5rem; }
+        .cf-confirm p { margin-bottom: 2rem; color: var(--text-secondary); }
+        .cf-confirm-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <a href="tel:02033753572">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    020 3375 3572
+                </a>
+                <a href="mailto:sales@ess-national.co.uk">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    sales@ess-national.co.uk
+                </a>
+            </div>
+            <div class="top-bar-socials">
+                <a href="https://www.facebook.com/people/ESS-National-Ltd/61567277767875/" target="_blank" aria-label="Facebook">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/ess_national" target="_blank" aria-label="Instagram">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/company/essnational/" target="_blank" aria-label="LinkedIn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="ESS National">
+            </a>
+            <nav class="nav" id="nav">
+                <div class="nav-dropdown">
+                    <a href="index.html#services" class="nav-link">Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left:4px"><polyline points="6 9 12 15 18 9"/></svg></a>
+                    <div class="dropdown-menu">
+                        <a href="manned-guarding.html">Manned Guarding</a>
+                        <a href="facilities-management.html">Facilities Management</a>
+                        <a href="security-systems.html">Security Systems & Monitoring</a>
+                        <a href="private-security.html">Private Security & Concierge</a>
+                        <a href="training.html">Training & Courses</a>
+                    </div>
+                </div>
+                <a href="training.html" class="nav-link">Training</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="#" class="nav-link nav-cta" onclick="openForm(); return false;">Get a Quote</a>
+            </nav>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <div class="hero-badge">Smart Protection</div>
+                <h1>Security Systems & <span>Monitoring</span></h1>
+                <p class="page-hero-text">Smart Protection. Total Peace of Mind. State-of-the-art security technology designed, installed, and monitored by our expert team.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary" onclick="openForm(); return false;">
+                        Get a Free Quote
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                    <a href="tel:02033753572" class="btn btn-outline">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        020 3375 3572
+                    </a>
+                </div>
+            </div>
+            <img src="images/services/monitoring.png" alt="Security Systems & Monitoring" class="page-hero-img">
+        </div>
+    </section>
+
+    <!-- SERVICES DETAIL -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Our Systems</div>
+                <h2 class="section-title">Advanced Security Technology</h2>
+                <p class="section-subtitle">From temporary site protection to permanent home security, we provide smart, scalable solutions with 24/7 monitoring.</p>
+            </div>
+
+            <div class="services-detail-grid">
+                <div class="service-detail-card">
+                    <div class="service-detail-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </div>
+                    <h3>CCTV Towers</h3>
+                    <p>Ideal solution for temporary or remote sites. HD cameras, motion detection, night vision, optional audio warnings. Connected to monitoring centre for immediate response.</p>
+                    <ul class="feature-list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            HD cameras with night vision
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Motion detection alerts
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Optional audio warnings
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            24/7 monitoring centre
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="service-detail-card">
+                    <div class="service-detail-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Scaffold Alarms</h3>
+                    <p>Protect elevated access points with precision security. Motion-triggered and tamper-resistant.</p>
+                    <ul class="feature-list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Motion-triggered alerts
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Tamper-resistant design
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Quick deployment
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Remote monitoring
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="service-detail-card">
+                    <div class="service-detail-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </div>
+                    <h3>Home Security Systems</h3>
+                    <p>Smart alarm systems, CCTV cameras, door sensors, and app-connected monitoring. Instant alerts and real-time camera feeds.</p>
+                    <ul class="feature-list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Smart alarm systems
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            App-connected monitoring
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Instant push alerts
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Real-time camera feeds
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACCREDITATIONS -->
+    <section class="section accreditations">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Certifications</div>
+                <h2 class="section-title">Our Accreditations</h2>
+                <p class="section-subtitle">Industry-leading accreditations reflecting our commitment to quality, compliance, and best practice across all services.</p>
+            </div>
+            <div class="accreditations-logos">
+                <img src="images/accreditations/sia.png" alt="SIA Approved Contractor">
+                <img src="images/accreditations/iso.png" alt="ISO Certified">
+                <img src="images/accreditations/safe-contractor.png" alt="Safe Contractor Approved">
+                <img src="images/accreditations/armed-forces.png" alt="Armed Forces Covenant">
+                <img src="images/accreditations/bba.png" alt="BBA">
+                <img src="images/accreditations/iso-cert.png" alt="ISO Certification">
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Protect What Matters Most</h2>
+            <p>Let's discuss the right security system for your property or site.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary" onclick="openForm(); return false;">
+                    Contact Us
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="tel:02033753572" class="btn btn-outline">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    020 3375 3572
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="logo">
+                        <img src="images/logo.png" alt="ESS National">
+                    </a>
+                    <p>Operating in the UK, Spain, Ibiza, and Dubai, with a combined experience of over 30 years. Elite Support Services specialises in every aspect of the security sector. Our goal is to ensure the safety and security of all our clients and their premises.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <a href="manned-guarding.html">Manned Guarding</a>
+                    <a href="facilities-management.html">Facilities Management</a>
+                    <a href="security-systems.html">Security Systems</a>
+                    <a href="private-security.html">Private Security</a>
+                    <a href="training.html">Training & Courses</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <div class="footer-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Unit 10 Tungsten Building, George Street, Portslade, East Sussex, BN41 1RA</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <a href="tel:02033753572">020 3375 3572</a>
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        <a href="mailto:sales@ess-national.co.uk">sales@ess-national.co.uk</a>
+                    </div>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p style="font-size:14px;margin-bottom:16px;">Receive the latest updates direct from our team.</p>
+                    <input type="email" placeholder="Enter your email">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2025 ESS National Ltd. All rights reserved.</span>
+                <div class="footer-socials">
+                    <a href="https://www.facebook.com/people/ESS-National-Ltd/61567277767875/" target="_blank" aria-label="Facebook">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/company/essnational/" target="_blank" aria-label="LinkedIn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/ess_national" target="_blank" aria-label="Instagram">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileToggle').addEventListener('click', function() {
+            document.getElementById('nav').classList.toggle('active');
+        });
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) { header.classList.add('scrolled'); } else { header.classList.remove('scrolled'); }
+        });
+
+        // Contact form
+        const formData = { service: '', sector: '', name: '', phone: '', email: '', message: '' };
+        let currentStep = 1;
+
+        function openForm() {
+            document.getElementById('contactForm').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeForm() {
+            document.getElementById('contactForm').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function goToStep(step) {
+            document.querySelectorAll('.cf-step').forEach(s => s.classList.remove('active'));
+            document.querySelector('.cf-step[data-step="' + step + '"]').classList.add('active');
+            const cfDots = document.querySelectorAll('.cf-dot');
+            cfDots.forEach(function(d, i) {
+                d.classList.remove('active', 'done');
+                if (i < step - 1) d.classList.add('done');
+                if (i === step - 1) d.classList.add('active');
+            });
+            if (step === 4) document.getElementById('cfDots').style.display = 'none';
+            currentStep = step;
+        }
+
+        function selectOption(el, step) {
+            el.parentElement.querySelectorAll('.cf-option').forEach(function(o) { o.classList.remove('selected'); });
+            el.classList.add('selected');
+            if (step === 1) formData.service = el.dataset.value;
+            if (step === 2) formData.sector = el.dataset.value;
+            setTimeout(function() { goToStep(step + 1); }, 300);
+        }
+
+        function checkFormValid() {
+            var name = document.getElementById('cf-name').value.trim();
+            var phone = document.getElementById('cf-phone').value.trim();
+            var btn = document.getElementById('cfSubmit');
+            if (name.length > 0 && phone.length > 0) {
+                btn.classList.add('enabled');
+            } else {
+                btn.classList.remove('enabled');
+            }
+        }
+
+        function submitForm() {
+            var btn = document.getElementById('cfSubmit');
+            if (!btn.classList.contains('enabled')) return;
+            formData.name = document.getElementById('cf-name').value.trim();
+            formData.phone = document.getElementById('cf-phone').value.trim();
+            formData.email = document.getElementById('cf-email').value.trim();
+            formData.message = document.getElementById('cf-message').value.trim();
+
+            var firstName = formData.name.split(' ')[0];
+            if (firstName) document.getElementById('cfFirstName').textContent = ', ' + firstName;
+
+            var subject = encodeURIComponent('New Enquiry: ' + formData.service);
+            var body = encodeURIComponent(
+                'Service: ' + formData.service + '\nSector: ' + formData.sector + '\nName: ' + formData.name + '\nPhone: ' + formData.phone + '\nEmail: ' + formData.email + '\nMessage: ' + formData.message
+            );
+            window.open('mailto:sales@ess-national.co.uk?subject=' + subject + '&body=' + body, '_self');
+
+            goToStep(4);
+        }
+
+        // Keyboard shortcuts for form
+        document.addEventListener('keydown', function(e) {
+            if (!document.getElementById('contactForm').classList.contains('active')) return;
+            if (e.key === 'Escape') closeForm();
+            if (currentStep <= 2) {
+                var num = parseInt(e.key);
+                if (num) {
+                    var options = document.querySelector('.cf-step[data-step="' + currentStep + '"]').querySelectorAll('.cf-option');
+                    if (options[num - 1]) selectOption(options[num - 1], currentStep);
+                }
+            }
+            if (currentStep === 3 && e.key === 'Enter') {
+                e.preventDefault();
+                submitForm();
+            }
+        });
+
+    </script>
+
+    <!-- CONTACT FORM OVERLAY -->
+    <div class="cf-overlay" id="contactForm">
+        <button class="cf-close" onclick="closeForm()">
+            <span>Close</span>
+            <span style="font-size:1.2rem;">&times;</span>
+        </button>
+        <div class="cf-body">
+            <!-- Step 1: Service Type -->
+            <div class="cf-step active" data-step="1">
+                <div class="cf-step-tag">Step 1 of 3</div>
+                <h2>What service are<br>you looking for?</h2>
+                <p>Select the service that best matches your needs.</p>
+                <div class="cf-options">
+                    <div class="cf-option" onclick="selectOption(this, 1)" data-value="Manned Guarding">
+                        <span class="cf-option-key">1</span>
+                        <span class="cf-option-text">Manned Guarding</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 1)" data-value="Facilities Management">
+                        <span class="cf-option-key">2</span>
+                        <span class="cf-option-text">Facilities Management</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 1)" data-value="Security Systems & Monitoring">
+                        <span class="cf-option-key">3</span>
+                        <span class="cf-option-text">Security Systems & Monitoring</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 1)" data-value="Private Security & Concierge">
+                        <span class="cf-option-key">4</span>
+                        <span class="cf-option-text">Private Security & Concierge</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 1)" data-value="Training & Courses">
+                        <span class="cf-option-key">5</span>
+                        <span class="cf-option-text">Training & Courses</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 1)" data-value="Other">
+                        <span class="cf-option-key">6</span>
+                        <span class="cf-option-text">Something Else</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Sector -->
+            <div class="cf-step" data-step="2">
+                <div class="cf-step-tag">Step 2 of 3</div>
+                <h2>What type of<br>property or site?</h2>
+                <p>This helps us tailor the right solution for your environment.</p>
+                <div class="cf-options">
+                    <div class="cf-option" onclick="selectOption(this, 2)" data-value="Commercial / Office">
+                        <span class="cf-option-key">1</span>
+                        <span class="cf-option-text">Commercial / Office</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 2)" data-value="Residential / Luxury">
+                        <span class="cf-option-key">2</span>
+                        <span class="cf-option-text">Residential / Luxury</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 2)" data-value="Retail / Hospitality">
+                        <span class="cf-option-key">3</span>
+                        <span class="cf-option-text">Retail / Hospitality</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 2)" data-value="Construction Site">
+                        <span class="cf-option-key">4</span>
+                        <span class="cf-option-text">Construction Site</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 2)" data-value="Event / Venue">
+                        <span class="cf-option-key">5</span>
+                        <span class="cf-option-text">Event / Venue</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 2)" data-value="Other">
+                        <span class="cf-option-key">6</span>
+                        <span class="cf-option-text">Other</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Contact Details -->
+            <div class="cf-step" data-step="3">
+                <div class="cf-step-tag">Step 3 of 3</div>
+                <h2>Let's get in touch</h2>
+                <p>We'll reach out within 24 hours to discuss your requirements.</p>
+                <div class="cf-fields">
+                    <div class="cf-field">
+                        <label for="cf-name">Your Name *</label>
+                        <input type="text" id="cf-name" placeholder="First and last name" oninput="checkFormValid()">
+                    </div>
+                    <div class="cf-field">
+                        <label for="cf-phone">Phone Number *</label>
+                        <input type="tel" id="cf-phone" placeholder="Your best contact number" oninput="checkFormValid()">
+                    </div>
+                    <div class="cf-field">
+                        <label for="cf-email">Email Address</label>
+                        <input type="email" id="cf-email" placeholder="your@email.com">
+                    </div>
+                    <div class="cf-field">
+                        <label for="cf-message">Tell Us About Your Requirements</label>
+                        <textarea id="cf-message" placeholder="Any details about your site, requirements, or timeline..."></textarea>
+                    </div>
+                    <button class="cf-submit-btn" id="cfSubmit" onclick="submitForm()">Request My Free Quote</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Confirmation -->
+            <div class="cf-step cf-confirm" data-step="4">
+                <svg class="cf-checkmark" viewBox="0 0 72 72">
+                    <circle cx="36" cy="36" r="32"/>
+                    <path d="M22 36l10 10 18-18"/>
+                </svg>
+                <h2>Thank you<span id="cfFirstName"></span>!</h2>
+                <p>We've received your enquiry and will be in touch within 24 hours to discuss your security needs.</p>
+                <div class="cf-confirm-actions">
+                    <a href="tel:02033753572" class="btn btn-primary">Call Us Now</a>
+                    <a href="mailto:sales@ess-national.co.uk" class="btn btn-outline" style="border-color: var(--border); color: var(--text-primary);">Email Us</a>
+                </div>
+            </div>
+        </div>
+        <div class="cf-dots" id="cfDots">
+            <div class="cf-dot active"></div>
+            <div class="cf-dot"></div>
+            <div class="cf-dot"></div>
+        </div>
+    </div>
+
+</body>
+</html>

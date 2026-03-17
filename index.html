@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESS National | Elite Security & Facilities Management</title>
+    <meta name="description" content="ESS National delivers professional security services, facilities management, and training across the UK, Spain, Ibiza & Dubai. SIA Approved. ISO Certified. 30+ years experience.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CSS RESET & VARIABLES
+           ============================================ */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy: #0C1B2F;
+            --navy-light: #142640;
+            --blue: #6782AD;
+            --blue-bright: #4F8FFF;
+            --accent: #007BFF;
+            --deep-purple: #1C165C;
+            --text-primary: #0C1B2F;
+            --text-secondary: #57667E;
+            --text-light: #8B95A5;
+            --white: #FFFFFF;
+            --off-white: #F7F9FC;
+            --border: #E2E8F0;
+            --gradient-hero: linear-gradient(135deg, #0C1B2F 0%, #1a2d4a 50%, #0C1B2F 100%);
+            --gradient-accent: linear-gradient(135deg, #4F8FFF 0%, #6782AD 100%);
+            --gradient-dark: linear-gradient(135deg, #0C1B2F 0%, #1C165C 100%);
+            --shadow-sm: 0 1px 3px rgba(12, 27, 47, 0.08);
+            --shadow-md: 0 4px 20px rgba(12, 27, 47, 0.1);
+            --shadow-lg: 0 10px 40px rgba(12, 27, 47, 0.15);
+            --shadow-xl: 0 20px 60px rgba(12, 27, 47, 0.2);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            background: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            line-height: 1.15;
+            font-weight: 700;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        img { max-width: 100%; height: auto; display: block; }
+        ul { list-style: none; }
+        button { cursor: pointer; border: none; font-family: inherit; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============================================
+           TOP BAR
+           ============================================ */
+        .top-bar {
+            background: var(--navy);
+            color: rgba(255,255,255,0.7);
+            font-size: 13px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar-left {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .top-bar a {
+            color: rgba(255,255,255,0.7);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .top-bar a:hover { color: var(--blue-bright); }
+
+        .top-bar-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .top-bar-socials a {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .top-bar-socials a:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* ============================================
+           HEADER / NAV
+           ============================================ */
+        .header {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 0 var(--border);
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo img {
+            height: 52px;
+            width: auto;
+        }
+
+        .nav { display: flex; align-items: center; gap: 8px; }
+
+        .nav-link {
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            border-radius: var(--radius-sm);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+            background: rgba(0, 123, 255, 0.04);
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 260px;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            padding: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            border-radius: var(--radius-sm);
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--off-white);
+            color: var(--accent);
+        }
+
+        .nav-cta {
+            background: var(--gradient-accent);
+            color: white !important;
+            padding: 12px 28px !important;
+            border-radius: 50px !important;
+            font-weight: 600 !important;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(79, 143, 255, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 25px rgba(79, 143, 255, 0.4);
+            background: linear-gradient(135deg, #3d7eee 0%, #5670a0 100%) !important;
+        }
+
+        /* Mobile Nav */
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            padding: 8px;
+        }
+
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--navy);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            background: var(--gradient-hero);
+            position: relative;
+            overflow: hidden;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(79, 143, 255, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(103, 130, 173, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            padding-top: 60px;
+            padding-bottom: 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(79, 143, 255, 0.12);
+            border: 1px solid rgba(79, 143, 255, 0.2);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--blue-bright);
+            margin-bottom: 28px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--blue-bright);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+            color: var(--white);
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text {
+            font-size: 17px;
+            color: rgba(255,255,255,0.65);
+            line-height: 1.7;
+            margin-bottom: 40px;
+            max-width: 520px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: var(--transition);
+            letter-spacing: 0.01em;
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(79, 143, 255, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(79, 143, 255, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 1.5px solid rgba(255,255,255,0.25);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--blue-bright);
+            background: rgba(79, 143, 255, 0.08);
+            color: var(--blue-bright);
+        }
+
+        /* Hero callback form */
+        .hero-form-card {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+        }
+
+        .hero-form-card h3 {
+            color: var(--white);
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .hero-form-card p {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-sm);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.35);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--blue-bright);
+            background: rgba(79, 143, 255, 0.06);
+        }
+
+        .form-group select {
+            -webkit-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.5)' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+
+        .form-group select option {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-accent);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 25px rgba(79, 143, 255, 0.4);
+        }
+
+        /* ============================================
+           TRUST BAR
+           ============================================ */
+        .trust-bar {
+            background: var(--off-white);
+            border-bottom: 1px solid var(--border);
+            padding: 28px 0;
+        }
+
+        .trust-bar .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .trust-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .trust-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--accent);
+        }
+
+        /* ============================================
+           SECTION BASICS
+           ============================================ */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 17px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-header .section-subtitle {
+            margin: 0 auto;
+        }
+
+        /* ============================================
+           SERVICES SECTION
+           ============================================ */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+            border-color: transparent;
+        }
+
+        .service-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .service-card-body {
+            padding: 28px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .service-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .service-card-link:hover {
+            gap: 10px;
+        }
+
+        .service-card-link svg {
+            width: 16px;
+            height: 16px;
+            transition: var(--transition);
+        }
+
+        /* Featured service (larger card) */
+        .service-card.featured {
+            grid-column: span 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .service-card.featured .service-card-img {
+            height: 100%;
+        }
+
+        /* ============================================
+           ABOUT SECTION
+           ============================================ */
+        .about {
+            background: var(--off-white);
+        }
+
+        .about .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 24px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-img-main {
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+        }
+
+        .about-floating-card {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--white);
+            padding: 24px 32px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .about-floating-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--gradient-accent);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-floating-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: white;
+        }
+
+        /* ============================================
+           SECURITY SERVICES (DARK BG)
+           ============================================ */
+        .security-section {
+            background: var(--gradient-dark);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .security-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 50%, rgba(79, 143, 255, 0.06) 0%, transparent 60%);
+        }
+
+        .security-section .section-label { color: var(--blue-bright); }
+        .security-section .section-label::before { background: var(--blue-bright); }
+        .security-section .section-title { color: var(--white); }
+        .security-section .section-subtitle { color: rgba(255,255,255,0.6); }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .security-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            transition: var(--transition);
+        }
+
+        .security-card:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(79, 143, 255, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .security-card-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(79, 143, 255, 0.12);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .security-card-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--blue-bright);
+        }
+
+        .security-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .security-card p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .security-card-link {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--blue-bright);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .security-card-link:hover { gap: 10px; }
+
+        /* ============================================
+           TESTIMONIALS
+           ============================================ */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .testimonial-stars {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-stars svg {
+            width: 18px;
+            height: 18px;
+            fill: #F59E0B;
+        }
+
+        .testimonial-card blockquote {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .testimonial-role {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* ============================================
+           ACCREDITATIONS
+           ============================================ */
+        .accreditations {
+            background: var(--off-white);
+        }
+
+        .accreditations-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .accreditations-logos img {
+            height: 64px;
+            width: auto;
+            filter: grayscale(30%);
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .accreditations-logos img:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        /* ============================================
+           TEAM
+           ============================================ */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .team-card {
+            text-align: center;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px 28px;
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--blue-bright);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .team-card h3 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .team-card .role {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .team-card .bio {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           CTA SECTION
+           ============================================ */
+        .cta-section {
+            background: var(--gradient-dark);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(79, 143, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(2rem, 3.5vw, 2.5rem);
+            color: var(--white);
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .cta-section p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 36px;
+            position: relative;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: var(--navy);
+            padding: 80px 0 0;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 48px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .footer h4 {
+            color: var(--white);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .footer-about p {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .footer-about .logo img {
+            height: 44px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            display: block;
+            font-size: 14px;
+            padding: 6px 0;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .footer-links a:hover { color: var(--blue-bright); }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .footer-contact-item svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--blue-bright);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .footer-newsletter input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-sm);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .footer-newsletter input::placeholder {
+            color: rgba(255,255,255,0.35);
+        }
+
+        .footer-newsletter button {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient-accent);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .footer-newsletter button:hover {
+            opacity: 0.9;
+        }
+
+        .footer-bottom {
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-socials a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.5);
+            transition: var(--transition);
+        }
+
+        .footer-socials a:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1024px) {
+            .hero .container { grid-template-columns: 1fr; gap: 40px; }
+            .hero { min-height: auto; padding: 80px 0; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .service-card.featured { grid-column: span 2; }
+            .about .container { grid-template-columns: 1fr; gap: 48px; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar { display: none; }
+            .mobile-toggle { display: flex; }
+            .nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 24px;
+                box-shadow: var(--shadow-lg);
+                border-top: 1px solid var(--border);
+            }
+            .nav.active { display: flex; }
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                border: none;
+                padding-left: 16px;
+            }
+            .services-grid { grid-template-columns: 1fr; }
+            .service-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+            .security-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .section { padding: 64px 0; }
+            .hero-buttons { flex-direction: column; }
+            .btn { justify-content: center; }
+        }
+
+        /* ============================================
+           CONTACT FORM OVERLAY
+           ============================================ */
+        .cf-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: var(--white);
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .cf-overlay.active { display: flex; }
+        .cf-close {
+            position: fixed;
+            top: 1.5rem;
+            right: 2rem;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            cursor: pointer;
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: none;
+            border: none;
+            font-family: inherit;
+            transition: color 0.3s;
+        }
+        .cf-close:hover { color: var(--text-primary); }
+        .cf-body {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            min-height: 100vh;
+        }
+        .cf-step {
+            display: none;
+            max-width: 600px;
+            width: 100%;
+            animation: cfFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .cf-step.active { display: block; }
+        @keyframes cfFadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .cf-step-tag {
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .cf-step h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        .cf-step > p {
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+        .cf-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .cf-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.1rem 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.25s;
+            background: var(--white);
+        }
+        .cf-option:hover, .cf-option.selected {
+            border-color: var(--accent);
+            background: rgba(0, 123, 255, 0.04);
+        }
+        .cf-option-key {
+            font-size: 0.65rem;
+            font-weight: 600;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+        .cf-option.selected .cf-option-key {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--white);
+        }
+        .cf-option-text {
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+        .cf-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+        .cf-field label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        .cf-field input, .cf-field textarea {
+            width: 100%;
+            padding: 0.75rem 0;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--text-primary);
+            background: transparent;
+            border: none;
+            border-bottom: 1.5px solid var(--border);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .cf-field input:focus, .cf-field textarea:focus {
+            border-color: var(--accent);
+        }
+        .cf-field textarea { resize: none; height: 80px; }
+        .cf-submit-btn {
+            margin-top: 2rem;
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        .cf-submit-btn.enabled { opacity: 1; pointer-events: auto; }
+        .cf-submit-btn.enabled:hover { background: var(--blue-bright); }
+        .cf-dots {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10002;
+        }
+        .cf-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+            transition: all 0.3s;
+        }
+        .cf-dot.active { background: var(--accent); transform: scale(1.3); }
+        .cf-dot.done { background: var(--blue); }
+        .cf-confirm { text-align: center; }
+        .cf-checkmark {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 2rem;
+        }
+        .cf-checkmark circle {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 2;
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            animation: cfCircle 0.6s ease 0.2s forwards;
+        }
+        .cf-checkmark path {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 30;
+            stroke-dashoffset: 30;
+            animation: cfCheck 0.4s ease 0.7s forwards;
+        }
+        @keyframes cfCircle { to { stroke-dashoffset: 0; } }
+        @keyframes cfCheck { to { stroke-dashoffset: 0; } }
+        .cf-confirm h2 { margin-bottom: 0.5rem; }
+        .cf-confirm p { margin-bottom: 2rem; color: var(--text-secondary); }
+        .cf-confirm-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <a href="tel:02033753572">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    020 3375 3572
+                </a>
+                <a href="mailto:sales@ess-national.co.uk">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    sales@ess-national.co.uk
+                </a>
+            </div>
+            <div class="top-bar-socials">
+                <a href="https://www.facebook.com/people/ESS-National-Ltd/61567277767875/" target="_blank" aria-label="Facebook">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/ess_national" target="_blank" aria-label="Instagram">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/company/essnational/" target="_blank" aria-label="LinkedIn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="ESS National">
+            </a>
+            <nav class="nav" id="nav">
+                <div class="nav-dropdown">
+                    <a href="#services" class="nav-link">Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left:4px"><polyline points="6 9 12 15 18 9"/></svg></a>
+                    <div class="dropdown-menu">
+                        <a href="manned-guarding.html">Manned Guarding</a>
+                        <a href="facilities-management.html">Facilities Management</a>
+                        <a href="security-systems.html">Security Systems & Monitoring</a>
+                        <a href="private-security.html">Private Security & Concierge</a>
+                        <a href="training.html">Training & Courses</a>
+                    </div>
+                </div>
+                <a href="training.html" class="nav-link">Training</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="#" class="nav-link nav-cta" onclick="openForm(); return false;">Get a Quote</a>
+            </nav>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">SIA Approved &bull; ISO Certified</div>
+                <h1>Your Trusted Partner in <span>Protection & Safety</span></h1>
+                <p class="hero-text">We deliver reliable security services and facilities management solutions that keep your property safe, clean, and running smoothly. Serving commercial, residential, retail and hospitality environments across the UK, Spain, Ibiza & Dubai.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary" onclick="openForm(); return false;">
+                        Get a Free Quote
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                    <a href="#services" class="btn btn-outline">
+                        Explore Services
+                    </a>
+                </div>
+            </div>
+
+            <!-- Callback Form -->
+            <div class="hero-form-card">
+                <h3>Request a Call Back</h3>
+                <p>Fill in your details and we'll get back to you</p>
+                <form>
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <select>
+                            <option>Manned Guarding</option>
+                            <option>Facilities Management</option>
+                            <option>Security Systems & Monitoring</option>
+                            <option>Concierge & Private Security</option>
+                            <option>Training & Courses</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Additional Details"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <div class="trust-bar">
+        <div class="container">
+            <div class="trust-item">
+                <div class="trust-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                SIA Approved Contractor
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                ISO Certified
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                30+ Years Combined Experience
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                UK, Spain, Ibiza & Dubai
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">What We Do</div>
+                <h2 class="section-title">Our Core Services</h2>
+                <p class="section-subtitle">From professional security personnel to integrated facilities management, we deliver tailored solutions that protect your people, property, and assets.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Featured: Manned Guarding -->
+                <a href="manned-guarding.html" class="service-card featured">
+                    <img src="images/services/manned-guarding.png" alt="Manned Guarding" class="service-card-img">
+                    <div class="service-card-body">
+                        <h3>Manned Guarding</h3>
+                        <p>Professional, SIA-licensed security officers protecting your people, property, and assets 24/7. Whether you need front-of-house presence, mobile patrols, or on-site security, our guards are trained to deter threats, manage incidents, and ensure peace of mind.</p>
+                        <span class="service-card-link">
+                            Learn More
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Facilities Management -->
+                <a href="facilities-management.html" class="service-card">
+                    <img src="images/services/facilities.png" alt="Facilities Management" class="service-card-img">
+                    <div class="service-card-body">
+                        <h3>Facilities Management</h3>
+                        <p>A single point of contact for all your site needs -- cleaning, maintenance, waste management, and more. Our integrated solutions keep your business running smoothly.</p>
+                        <span class="service-card-link">
+                            Learn More
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Security Systems -->
+                <a href="security-systems.html" class="service-card">
+                    <img src="images/services/monitoring.png" alt="Security Systems & Monitoring" class="service-card-img">
+                    <div class="service-card-body">
+                        <h3>Security Systems & Monitoring</h3>
+                        <p>State-of-the-art CCTV, alarm systems, and 24/7 monitoring. From design and installation to real-time response, we deliver smart, scalable solutions.</p>
+                        <span class="service-card-link">
+                            Learn More
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Private Security -->
+                <a href="private-security.html" class="service-card">
+                    <img src="images/services/private-security.png" alt="Private Security & Concierge" class="service-card-img">
+                    <div class="service-card-body">
+                        <h3>Private Security & Concierge</h3>
+                        <p>Discreet, high-standard personal protection and concierge services. From corporate events to residential sites, we combine security expertise with a premium experience.</p>
+                        <span class="service-card-link">
+                            Learn More
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Training -->
+                <a href="training.html" class="service-card">
+                    <img src="images/services/training.jpg" alt="Training & Courses" class="service-card-img">
+                    <div class="service-card-body">
+                        <h3>Training & Courses</h3>
+                        <p>Industry-leading security training, from SIA licensing to specialist courses in conflict management, first aid, and more. Build skills and boost compliance.</p>
+                        <span class="service-card-link">
+                            Learn More
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about">
+        <div class="container">
+            <div>
+                <div class="section-label">About Us</div>
+                <h2 class="section-title">Elite Support Services</h2>
+                <p class="section-subtitle" style="margin-bottom: 24px;">We offer integrated Facilities Management and Security services designed to streamline operations and enhance safety across your premises. We go beyond traditional security by combining building maintenance, cleaning, compliance checks, and environmental services into a cohesive, efficient solution.</p>
+                <p class="section-subtitle">Whether managing a commercial property, residential complex, or public facility, our experienced team ensures your environment runs smoothly, safely, and to the highest standard. With a single point of contact and a proactive approach, we help you reduce overheads while maintaining a secure, well-managed space.</p>
+
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">30+</div>
+                        <div class="stat-label">Years Combined Experience</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Monitoring & Response</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Countries Served</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">SIA Licensed Officers</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <img src="images/services/manned-guarding.png" alt="ESS National Security Team" class="about-img-main">
+                <div class="about-floating-card">
+                    <div class="about-floating-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div>
+                        <strong style="font-size:16px;display:block">SIA Approved</strong>
+                        <span style="font-size:13px;color:var(--text-secondary)">Contractor Status</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURITY SERVICES (Dark) -->
+    <section class="section security-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Security Solutions</div>
+                <h2 class="section-title">Professional On-Site Security</h2>
+                <p class="section-subtitle">When it comes to safeguarding your business, staff, or property, there's no substitute for a professional on-site presence. Our manned guarding services provide fully trained, SIA-licensed security personnel who don't just watch -- they act.</p>
+            </div>
+
+            <div class="security-grid">
+                <div class="security-card">
+                    <div class="security-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3>Door Supervision</h3>
+                    <p>SIA-licensed door supervisors combining a firm yet approachable presence with conflict management skills to keep your venue secure and welcoming.</p>
+                    <a href="manned-guarding.html" class="security-card-link">
+                        Learn More <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+                <div class="security-card">
+                    <div class="security-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                    </div>
+                    <h3>Mobile Patrols</h3>
+                    <p>Cost-effective security coverage across larger or multiple sites. With scheduled or random checks, visible deterrence, and fast alarm response.</p>
+                    <a href="manned-guarding.html" class="security-card-link">
+                        Learn More <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+                <div class="security-card">
+                    <div class="security-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    </div>
+                    <h3>Event Security</h3>
+                    <p>From corporate functions to public festivals, our event security team manages access points, monitors crowds, and responds rapidly to incidents.</p>
+                    <a href="manned-guarding.html" class="security-card-link">
+                        Learn More <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+                <div class="security-card">
+                    <div class="security-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    </div>
+                    <h3>Retail Security</h3>
+                    <p>Visible deterrents and discreet store protection tailored to your retail environment. Trained to spot suspicious behaviour and handle theft professionally.</p>
+                    <a href="manned-guarding.html" class="security-card-link">
+                        Learn More <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Testimonials</div>
+                <h2 class="section-title">What Our Customers Say</h2>
+                <p class="section-subtitle">See what our clients say about working with ESS National. We pride ourselves on delivering exceptional service every time.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <blockquote>"Recently ran a course with ESS National, great venue and facilities, will definitely be working with Dan and his team again soon."</blockquote>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">CJ</div>
+                        <div>
+                            <div class="testimonial-name">Carl J.</div>
+                            <div class="testimonial-role">Training Client</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <blockquote>"Dan and his team looked after some of our concierge guests and their villas in Ibiza last year. Smart, efficient, easy to deal with and friendly."</blockquote>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">EC</div>
+                        <div>
+                            <div class="testimonial-name">Emily Chapman</div>
+                            <div class="testimonial-role">Concierge Client</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <blockquote>"A huge thank you to the team at Elite Security for their exceptional service. Their response was incredibly fast, setting up our building site with top-of-the-line security."</blockquote>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SH</div>
+                        <div>
+                            <div class="testimonial-name">Sol Heal-Wray</div>
+                            <div class="testimonial-role">Construction Client</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACCREDITATIONS -->
+    <section class="section accreditations">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Certifications</div>
+                <h2 class="section-title">Our Accreditations</h2>
+                <p class="section-subtitle">Industry-leading accreditations reflecting our commitment to quality, compliance, and best practice across all services.</p>
+            </div>
+            <div class="accreditations-logos">
+                <img src="images/accreditations/sia.png" alt="SIA Approved Contractor">
+                <img src="images/accreditations/iso.png" alt="ISO Certified">
+                <img src="images/accreditations/safe-contractor.png" alt="Safe Contractor Approved">
+                <img src="images/accreditations/armed-forces.png" alt="Armed Forces Covenant">
+                <img src="images/accreditations/bba.png" alt="BBA">
+                <img src="images/accreditations/iso-cert.png" alt="ISO Certification">
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Our Team</div>
+                <h2 class="section-title">Meet the Elite Team</h2>
+                <p class="section-subtitle">Our strength lies in our people. Every team member is committed to delivering exceptional service with integrity, professionalism, and a proactive mindset.</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">DB</div>
+                    <h3>Daniel Barlow</h3>
+                    <div class="role">Managing Director</div>
+                    <p class="bio">Over 17 years of hands-on experience in construction, maintenance, and the security industry. NVQ Level 3 qualified with a strategic, passion-driven approach to delivering results.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">CJ</div>
+                    <h3>Carl Jackson</h3>
+                    <div class="role">Operations Director</div>
+                    <p class="bio">20+ years' experience in security, aviation, and operations. PRINCE2-qualified project manager and certified Aviation Security Manager. Developer of the bespoke Waist Restraint Belt system.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">DB</div>
+                    <h3>Darren Barlow</h3>
+                    <div class="role">Finance Director</div>
+                    <p class="bio">Over 40 years in building services. Started as an apprentice electrician in 1981, now brings a wealth of knowledge in coaching, consulting, and financial management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>For All Your Security Needs, Get in Touch</h2>
+            <p>Let's discuss how we can protect your people, property, and assets.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary" onclick="openForm(); return false;">
+                    Get a Quote
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="tel:02033753572" class="btn btn-outline">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    020 3375 3572
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="index.html" class="logo">
+                        <img src="images/logo.png" alt="ESS National">
+                    </a>
+                    <p>Operating in the UK, Spain, Ibiza, and Dubai, with a combined experience of over 30 years. Elite Support Services specialises in every aspect of the security sector. Our goal is to ensure the safety and security of all our clients and their premises.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <a href="manned-guarding.html">Manned Guarding</a>
+                    <a href="facilities-management.html">Facilities Management</a>
+                    <a href="security-systems.html">Security Systems</a>
+                    <a href="private-security.html">Private Security</a>
+                    <a href="training.html">Training & Courses</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <div class="footer-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Unit 10 Tungsten Building, George Street, Portslade, East Sussex, BN41 1RA</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <a href="tel:02033753572">020 3375 3572</a>
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        <a href="mailto:sales@ess-national.co.uk">sales@ess-national.co.uk</a>
+                    </div>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p style="font-size:14px;margin-bottom:16px;">Receive the latest updates direct from our team.</p>
+                    <input type="email" placeholder="Enter your email">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2025 ESS National Ltd. All rights reserved.</span>
+                <div class="footer-socials">
+                    <a href="https://www.facebook.com/people/ESS-National-Ltd/61567277767875/" target="_blank" aria-label="Facebook">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/company/essnational/" target="_blank" aria-label="LinkedIn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/ess_national" target="_blank" aria-label="Instagram">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CONTACT FORM OVERLAY -->
+    <div class="cf-overlay" id="contactForm">
+        <button class="cf-close" onclick="closeForm()">
+            <span>Close</span>
+            <span style="font-size:1.2rem;">&times;</span>
+        </button>
+        <div class="cf-body">
+            <!-- Step 1: Service Type -->
+            <div class="cf-step active" data-step="1">
+                <div class="cf-step-tag">Step 1 of 3</div>
+                <h2>What service are<br>you looking for?</h2>
+                <p>Select the service that best matches your needs.</p>
+                <div class="cf-options">
+                    <div class="cf-option" onclick="selectOption(this, 1)" data-value="Manned Guarding">
+                        <span class="cf-option-key">1</span>
+                        <span class="cf-option-text">Manned Guarding</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 1)" data-value="Facilities Management">
+                        <span class="cf-option-key">2</span>
+                        <span class="cf-option-text">Facilities Management</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 1)" data-value="Security Systems & Monitoring">
+                        <span class="cf-option-key">3</span>
+                        <span class="cf-option-text">Security Systems & Monitoring</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 1)" data-value="Private Security & Concierge">
+                        <span class="cf-option-key">4</span>
+                        <span class="cf-option-text">Private Security & Concierge</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 1)" data-value="Training & Courses">
+                        <span class="cf-option-key">5</span>
+                        <span class="cf-option-text">Training & Courses</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 1)" data-value="Other">
+                        <span class="cf-option-key">6</span>
+                        <span class="cf-option-text">Something Else</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Sector -->
+            <div class="cf-step" data-step="2">
+                <div class="cf-step-tag">Step 2 of 3</div>
+                <h2>What type of<br>property or site?</h2>
+                <p>This helps us tailor the right solution for your environment.</p>
+                <div class="cf-options">
+                    <div class="cf-option" onclick="selectOption(this, 2)" data-value="Commercial / Office">
+                        <span class="cf-option-key">1</span>
+                        <span class="cf-option-text">Commercial / Office</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 2)" data-value="Residential / Luxury">
+                        <span class="cf-option-key">2</span>
+                        <span class="cf-option-text">Residential / Luxury</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 2)" data-value="Retail / Hospitality">
+                        <span class="cf-option-key">3</span>
+                        <span class="cf-option-text">Retail / Hospitality</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 2)" data-value="Construction Site">
+                        <span class="cf-option-key">4</span>
+                        <span class="cf-option-text">Construction Site</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 2)" data-value="Event / Venue">
+                        <span class="cf-option-key">5</span>
+                        <span class="cf-option-text">Event / Venue</span>
+                    </div>
+                    <div class="cf-option" onclick="selectOption(this, 2)" data-value="Other">
+                        <span class="cf-option-key">6</span>
+                        <span class="cf-option-text">Other</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Contact Details -->
+            <div class="cf-step" data-step="3">
+                <div class="cf-step-tag">Step 3 of 3</div>
+                <h2>Let's get in touch</h2>
+                <p>We'll reach out within 24 hours to discuss your requirements.</p>
+                <div class="cf-fields">
+                    <div class="cf-field">
+                        <label for="cf-name">Your Name *</label>
+                        <input type="text" id="cf-name" placeholder="First and last name" oninput="checkFormValid()">
+                    </div>
+                    <div class="cf-field">
+                        <label for="cf-phone">Phone Number *</label>
+                        <input type="tel" id="cf-phone" placeholder="Your best contact number" oninput="checkFormValid()">
+                    </div>
+                    <div class="cf-field">
+                        <label for="cf-email">Email Address</label>
+                        <input type="email" id="cf-email" placeholder="your@email.com">
+                    </div>
+                    <div class="cf-field">
+                        <label for="cf-message">Tell Us About Your Requirements</label>
+                        <textarea id="cf-message" placeholder="Any details about your site, requirements, or timeline..."></textarea>
+                    </div>
+                    <button class="cf-submit-btn" id="cfSubmit" onclick="submitForm()">Request My Free Quote</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Confirmation -->
+            <div class="cf-step cf-confirm" data-step="4">
+                <svg class="cf-checkmark" viewBox="0 0 72 72">
+                    <circle cx="36" cy="36" r="32"/>
+                    <path d="M22 36l10 10 18-18"/>
+                </svg>
+                <h2>Thank you<span id="cfFirstName"></span>!</h2>
+                <p>We've received your enquiry and will be in touch within 24 hours to discuss your security needs.</p>
+                <div class="cf-confirm-actions">
+                    <a href="tel:02033753572" class="btn btn-primary">Call Us Now</a>
+                    <a href="mailto:sales@ess-national.co.uk" class="btn btn-outline" style="border-color: var(--border); color: var(--text-primary);">Email Us</a>
+                </div>
+            </div>
+        </div>
+        <div class="cf-dots" id="cfDots">
+            <div class="cf-dot active"></div>
+            <div class="cf-dot"></div>
+            <div class="cf-dot"></div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile nav toggle
+        document.getElementById('mobileToggle').addEventListener('click', function() {
+            document.getElementById('nav').classList.toggle('active');
+        });
+
+        // Sticky header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Contact form
+        const formData = { service: '', sector: '', name: '', phone: '', email: '', message: '' };
+        let currentStep = 1;
+
+        function openForm() {
+            document.getElementById('contactForm').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeForm() {
+            document.getElementById('contactForm').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function goToStep(step) {
+            document.querySelectorAll('.cf-step').forEach(s => s.classList.remove('active'));
+            document.querySelector('.cf-step[data-step="' + step + '"]').classList.add('active');
+            const cfDots = document.querySelectorAll('.cf-dot');
+            cfDots.forEach(function(d, i) {
+                d.classList.remove('active', 'done');
+                if (i < step - 1) d.classList.add('done');
+                if (i === step - 1) d.classList.add('active');
+            });
+            if (step === 4) document.getElementById('cfDots').style.display = 'none';
+            currentStep = step;
+        }
+
+        function selectOption(el, step) {
+            el.parentElement.querySelectorAll('.cf-option').forEach(function(o) { o.classList.remove('selected'); });
+            el.classList.add('selected');
+            if (step === 1) formData.service = el.dataset.value;
+            if (step === 2) formData.sector = el.dataset.value;
+            setTimeout(function() { goToStep(step + 1); }, 300);
+        }
+
+        function checkFormValid() {
+            var name = document.getElementById('cf-name').value.trim();
+            var phone = document.getElementById('cf-phone').value.trim();
+            var btn = document.getElementById('cfSubmit');
+            if (name.length > 0 && phone.length > 0) {
+                btn.classList.add('enabled');
+            } else {
+                btn.classList.remove('enabled');
+            }
+        }
+
+        function submitForm() {
+            var btn = document.getElementById('cfSubmit');
+            if (!btn.classList.contains('enabled')) return;
+            formData.name = document.getElementById('cf-name').value.trim();
+            formData.phone = document.getElementById('cf-phone').value.trim();
+            formData.email = document.getElementById('cf-email').value.trim();
+            formData.message = document.getElementById('cf-message').value.trim();
+
+            var firstName = formData.name.split(' ')[0];
+            if (firstName) document.getElementById('cfFirstName').textContent = ', ' + firstName;
+
+            var subject = encodeURIComponent('New Enquiry: ' + formData.service);
+            var body = encodeURIComponent(
+                'Service: ' + formData.service + '\nSector: ' + formData.sector + '\nName: ' + formData.name + '\nPhone: ' + formData.phone + '\nEmail: ' + formData.email + '\nMessage: ' + formData.message
+            );
+            window.open('mailto:sales@ess-national.co.uk?subject=' + subject + '&body=' + body, '_self');
+
+            goToStep(4);
+        }
+
+        // Keyboard shortcuts for form
+        document.addEventListener('keydown', function(e) {
+            if (!document.getElementById('contactForm').classList.contains('active')) return;
+            if (e.key === 'Escape') closeForm();
+            if (currentStep <= 2) {
+                var num = parseInt(e.key);
+                if (num) {
+                    var options = document.querySelector('.cf-step[data-step="' + currentStep + '"]').querySelectorAll('.cf-option');
+                    if (options[num - 1]) selectOption(options[num - 1], currentStep);
+                }
+            }
+            if (currentStep === 3 && e.key === 'Enter') {
+                e.preventDefault();
+                submitForm();
+            }
+        });
+    </script>
+</body>
+</html>
